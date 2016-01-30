@@ -16,7 +16,7 @@ These workgroups override any permissions granted by DOR object roles defined by
 
 When a user does not have any of the global workgroup permissions, Argo will query a DOR object for roles permitted to act on it (actually an APO, but that detail is discussed below).  Whenever it does that, it first inspects the Solr index fields for the object and tries to match up any user workgroups to DOR roles.  Argo uses it's own data definitions for the roles to search in the Solr document and a set of `User#known_roles` [1].  So, Argo tries to translate a user's workgroups into DOR roles.  For details on this, see the `User#roles` method, which partially relies on the `User#known_roles` method.
 
-(*TODO*: describe how the permissions are added to a Solr document and how the Argo `User#permitted_queries` works.)
+(*TODO*: describe how the permissions are added to a Solr document and how the Argo `User#permitted_queries` works.  Also comment on `app/models/argo/access_controls_enforcement.rb`.)
 
 The result of inspecting the Solr document to match workgroups to roles is a set of DOR roles that might be permitted to do *something* with a DOR object.  (If the set of roles is empty, well, that's a problem actually and Argo should probably log something or raise an exception; TODO issue).
 
