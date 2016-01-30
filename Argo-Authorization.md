@@ -20,10 +20,7 @@ When a user does not have any of the global workgroup permissions, Argo will que
 
 The result of inspecting the Solr document to match workgroups to roles is a set of DOR roles that might be permitted to do *something* with a DOR object.  (If the set of roles is empty, well, that's a problem actually and Argo should probably log something or raise an exception; TODO issue).
 
-The next step for Argo is to pull the Dor object from Fedora so that Argo can clarify what the *something* actions are for the set of roles found.  This involves passing the set of roles to methods like `Dor::Governable#can_manage_item?` and `Dor::Governable#can_view_metadata` etc.  This is the ultimate authority on what a role can do with a DOR object.  It has it's own set of roles and all this can be seen in `Dor::Governable` in dor-services.
-
-There is a PR that modifies permissions is in
-https://github.com/sul-dlss/dor-services/blob/permissable/lib/dor/models/permissable.rb
+The next step for Argo is to pull the Dor object from Fedora so that Argo can clarify what the *something* actions are for the set of roles found.  This involves passing the set of roles to methods like `Dor::Governable#can_manage_item?` and `Dor::Governable#can_view_metadata?` etc.  This is the ultimate authority on what a role can do with a DOR object.  It has it's own set of roles and all this can be seen in `Dor::Governable` in dor-services [1].
 
 Now, the actual DOR object that Argo queries for permission depends on the type of the object.  For the most part, every DOR object is considered to be either an "item" or an "APO" and it is assumed that every DOR object (both "item" and "APO") has one "governing APO".  (The exception to this rule is the "Uber APO".  It is assumed that this governance hierarchy is a directed acyclic graph [DAG].)  So, the "APO" is the object that authorizes the actions for roles (this is defined in the `roleMetadata` datastream of the APO).  The authorization request for an "item" or an "APO" first tries to find it's "governing APO".  This search is only one level up the governing hierarchy and it stops there, regardless of how deep that path could be and what other permissions could be defined higher in that path.
 
@@ -41,3 +38,6 @@ The permission request logic is:
   - otherwise, don't display the DOR object
 
 This permission logic allows an APO to be a self-referential authority on acting on it (when it's governing APO does not specify permission or forbids access or does not exist).  These permissions are largely consolidated in the Argo User model (see `User#can_manage_object?` and `User#can_view_object?`) and the dor-services `Dor::Governable` concern.
+
+[1] There is a PR that modifies permissions is in
+https://github.com/sul-dlss/dor-services/blob/permissable/lib/dor/models/permissable.rb
