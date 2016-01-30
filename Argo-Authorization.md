@@ -40,4 +40,4 @@ The permission request logic is:
     - if that fails, don't display the DOR object
   - otherwise, don't display the DOR object
 
-This permission logic allows an APO to be a self-referential authority on acting on it.  These permissions are largely consolidated in the Argo User model (see `User#can_manage_object?` and `User#can_view_object?`) and the dor-services `Dor::Governable` concern.
+This permission logic allows an APO to be a self-referential authority on acting on it (when it's governing APO does not specify permission or forbids access or does not exist).  These permissions are largely consolidated in the Argo User model (see `User#can_manage_object?` and `User#can_view_object?`) and the dor-services `Dor::Governable` concern.
