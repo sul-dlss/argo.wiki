@@ -1,8 +1,8 @@
-Authorization in Argo
+# Authorization in Argo
 
 This is summary of authorization processes in Argo.  This authorization is specific to actions permitted on DOR objects.  It depends on prior webauth authentication processes.
 
-1. Argo global permissions
+### Argo global permissions
 
 The only place where Argo can override the dor-services methods is in it's definition of `User#is_admin`, `User#is_manager` and `User#is_viewer`.  This depends only on inspecting user workgroups and the core of this authorization depends on matching a workgroup to one of the constants in the User model, e.g.
 
@@ -12,7 +12,7 @@ The only place where Argo can override the dor-services methods is in it's defin
 
 These workgroups supercede any permissions granted by DOR object roles defined by dor-services.
 
-2. Argo requests permission from a DOR object
+### Argo requests permission from a DOR object
 
 When a user does not have any of the global workgroup permissions, Argo will query a DOR object for roles permitted to act on it (actually an APO, but that detail is discussed below).  Whenever it does that, it first inspects the Solr index fields for the object and tries to match up any user workgroups to DOR roles.  Argo uses it's own data definitions for the roles to search in the Solr document and a set of `known_roles` (these roles may or may not actually exist in the Dor object, defined by `Dor::Governable`; Argo doesn't query `Dor::Governable` for that information, at present, and we agreed in Slack chat that this would be a good idea, so a PR on dor-services enables this by defining a constant in `Dor::Permissable::KNOWN_ROLES`).  So, Argo tries to translate a user's workgroups into DOR roles.  For details on this, see the `User#roles` method, which partially relies on the `User#known_roles` method.
 
