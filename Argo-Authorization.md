@@ -39,6 +39,7 @@ The permission request logic is:
 
 This permission logic allows an APO to be a self-referential authority on acting on it (when it's governing APO does not specify permission or forbids access or does not exist).  These permissions are largely consolidated in the Argo User model (see `User#can_manage_object?` and `User#can_view_object?`) and the dor-services `Dor::Governable` concern.
 
+---
 [1]  The Argo `User#known_roles` may or may not actually exist in the Dor object, currently defined by `Dor::Governable`; Argo doesn't query `Dor::Governable` for that information, at present, and we agreed in Slack chat that this would be a good idea, so a PR on dor-services enables this by defining a constant in `Dor::Permissable::KNOWN_ROLES`.  The PR is in
 
   - https://github.com/sul-dlss/dor-services/blob/permissable/lib/dor/models/permissable.rb
