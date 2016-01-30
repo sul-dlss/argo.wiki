@@ -6,11 +6,11 @@ This is summary of authorization processes in Argo.  This authorization is speci
 
 The only place where Argo can override the dor-services methods is in it's definition of `User#is_admin`, `User#is_manager` and `User#is_viewer`.  This depends only on inspecting user workgroups and the core of this authorization depends on matching a workgroup to one of the constants in the User model, e.g.
 
-  ADMIN_GROUPS = %w(workgroup:sdr:administrator-role).freeze
-  MANAGER_GROUPS = %w(workgroup:sdr:manager-role).freeze
-  VIEWER_GROUPS = %w(workgroup:sdr:viewer-role).freeze
+    ADMIN_GROUPS   = %w(workgroup:sdr:administrator-role).freeze
+    MANAGER_GROUPS = %w(workgroup:sdr:manager-role).freeze
+    VIEWER_GROUPS  = %w(workgroup:sdr:viewer-role).freeze
 
-These workgroups supercede any permissions granted by DOR object roles defined by dor-services.
+These workgroups override any permissions granted by DOR object roles defined by dor-services.
 
 ### Argo requests permission from a DOR object
 
