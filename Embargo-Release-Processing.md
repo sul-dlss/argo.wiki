@@ -1,6 +1,6 @@
 ###  cron job checks for expired embargo dates
 
-VM: lyberservices-(prod|test)
+VM: `sul-robots(n)-(prod|test)`
 script: https://github.com/sul-dlss/common-accessioning/blob/master/robots/accession/embargo_release.rb
 
 cron job:
