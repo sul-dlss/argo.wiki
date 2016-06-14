@@ -12,11 +12,11 @@ cron job:
   * `"embargo_status_ssim:\"embargoed\" AND embargo_release_dtsim:[* TO NOW]"`
   * `"twenty_pct_status_ssim:\"embargoed\" AND twenty_pct_visibility_release_dtsim:[* TO NOW]"`
 * for each result
-  # load as Dor::Item
-  # opens new version
-  # calls  `item.release_embargo('application:accessionWF:embargo-release')`
-  # calls `item.close_version`
-
+  * load as Dor::Item  (`item=Dor::Item.find("druid:#{druid}")`)
+  * calls `item.open_new_version`
+  * calls `item.release_embargo('application:accessionWF:embargo-release')`
+  * calls `item.close_version`
+  * calls `item.save`
 
 ### `Dor::Item.release_embargo`
 
