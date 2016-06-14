@@ -1,4 +1,4 @@
-###  cron job checks for expired embargo dates
+###  cron job checks calls embargo_release.rb script in common_accessioning
 
 VM: `sul-robots(n)-(prod|test)`
 script: https://github.com/sul-dlss/common-accessioning/blob/master/robots/accession/embargo_release.rb
@@ -6,7 +6,7 @@ script: https://github.com/sul-dlss/common-accessioning/blob/master/robots/acces
 cron job:
 `16 2 * * * /bin/bash -l -c 'BUNDLE_GEMFILE=/home/lyberadmin/common-accessioning/current/Gemfile ROBOT_ENVIRONMENT=test /usr/local/rvm/wrappers/default/ruby /home/lyberadmin/common-accessioning/current/robots/accession/embargo_release.rb >> /home/lyberadmin/common-accessioning/current/log/crondebug.log 2>&1'`
 
-### `embargo_release.rb` script updates:
+### `embargo_release.rb` script:
 
 * Solr query
   * `"embargo_status_ssim:\"embargoed\" AND embargo_release_dtsim:[* TO NOW]"`
