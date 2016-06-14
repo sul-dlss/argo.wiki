@@ -15,14 +15,7 @@ cron job:
   * load as Dor::Item  (`item=Dor::Item.find("druid:#{druid}")`)
   * calls `item.open_new_version`
   * calls `item.release_embargo('application:accessionWF:embargo-release')`
+    * https://github.com/sul-dlss/dor-services/blob/182f59f0cb66577eef3a8bd8a5aaeea3265b2ef1/lib/dor/models/embargoable.rb#L18-L40
   * calls `item.close_version`
+    * https://github.com/sul-dlss/dor-services/blob/182f59f0cb66577eef3a8bd8a5aaeea3265b2ef1/lib/dor/models/versionable.rb#L49-L69
   * calls `item.save`
-
-### `Dor::Item.release_embargo`
-
-* see:  https://github.com/sul-dlss/dor-services/blob/182f59f0cb66577eef3a8bd8a5aaeea3265b2ef1/lib/dor/models/embargoable.rb#L18-L40
-
-### `Dor::Item.close_version`
-
-* see https://github.com/sul-dlss/dor-services/blob/182f59f0cb66577eef3a8bd8a5aaeea3265b2ef1/lib/dor/models/versionable.rb#L49-L69
-
